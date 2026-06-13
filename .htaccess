@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /SMARTFIX/
+    
+    # Prevent direct access to files and folders
+    RewriteRule ^(config|src|database|views)/ - [F,L]
+    
+    # Allow public folder to be accessed directly
+    RewriteRule ^public/ - [L]
+    
+    # Route all requests to index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php?route=$1 [QSA,L]
+</IfModule>
